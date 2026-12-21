@@ -1,7 +1,6 @@
 import {domInteractionsUtils} from "../utils/domInteractionsUtils";
 
-const searchInput = "#searchbox_homepage";
-const searchButton = "#searchbox_homepage [type='submit']";
+const searchInput = "textarea[name='q']";
 
 export const navigateToBaseUrl = function () {
   cy.visit('/', {
@@ -17,5 +16,5 @@ export const inputSearch = (value) => {
 }
 
 export const pressSearchButton = function () {
-  domInteractionsUtils.click(searchButton);
+  domInteractionsUtils.type(searchInput, '{enter}');
 }
